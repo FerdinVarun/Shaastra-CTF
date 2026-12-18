@@ -2,12 +2,12 @@
 Team: Cyber Knights (Ferdin varun B, Thilak C)
 
 Clues:
-- Footer "Expect More. Pay Less" -> Target (retail chain slogan)
-- Rec#: 0-1375-0044-9281 -> segment 1375 is the Target store number
+- Footer "Expect More. Pay Less" -> Target (brand promise/slogan since 1994)
+- Rec#: 0-1375-0044-9281 -> second group 1375 is the Target store number (T-1375)
 - Target store 1375 -> "Target Mpls Nicollet Mall", 900 Nicollet Mall, Minneapolis, MN 55403
   (source: target.com/sl/mpls-nicollet-mall/1375 ; saved in challenges/every-clue-counts/target_store_1375.html)
-- Mall at that address: Nicollet Mall (downtown Minneapolis pedestrian/transit mall)
-- "out of the country" claim is a distractor (the purchase was in Minneapolis, MN, USA)
+- "The suspect claims they were out of the country" is a distractor; the transaction was at 900 Nicollet Mall, Minneapolis
+- Official mall name as it appears in the store address: "900 Nicollet Mall"
 
 Flag format: Shaastra{NAME_OF_THE_MALL} uppercase, spaces as underscores, no locality
-Answer: Shaastra{NICOLLET_MALL}
+Answer: Shaastra{900_NICOLLET_MALL}

@@ -22,14 +22,9 @@ No challenge hints were used.
 | 8 | Git World | osint | `Shaastra{m@ster_!n_g1t_commit}` | [solves/git-world/writeup.md](solves/git-world/writeup.md) |
 | 9 | Scan Mania | osint | `Shaastra{Th!s_1s_the_fl@g}` | [solves/scan-mania/writeup.md](solves/scan-mania/writeup.md) |
 | 10 | Judgment Day (`dave`) | osint | `Shaastra{end.of.the.world.secret}` | [solves/dave/writeup.md](solves/dave/writeup.md) |
-
-## Unchanged / unsolved at pause
-
-- Every Clue Counts (osint) — not confirmed; evidence points to `Shaastra{NICOLLET_MALL}` but no flag string was verified.
-- Torsion (misc)
-- Maze_puzzle (misc)
-- 404 (web)
-- Aetherion Dynamics (web)
-- Laggy Tetris (web)
-
-The event was paused; no flags were submitted to the platform by the assistant.
+| 11 | 404 | web | `Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}` | [solves/404/writeup.md](solves/404/writeup.md) |
+| 12 | Aetherion Dynamics | web | `Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}` | [solves/aetherion-dynamics/writeup.md](solves/aetherion-dynamics/writeup.md) |
+| 13 | Torsion | misc | `Shaastra{s3lf_r3wr1t1ng_0pc0d3s}` | [solves/torsion/writeup.md](solves/torsion/writeup.md) |
+| 14 | Laggy Tetris | web | `Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}` | [solves/laggy-tetris/writeup.md](solves/laggy-tetris/writeup.md) |
+| 15 | Every Clue Counts | osint | `Shaastra{900_NICOLLET_MALL}` | [solves/every-clue-counts/writeup.md](solves/every-clue-counts/writeup.md) |
+| 16 | Maze_puzzle | misc | `Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}` | [solves/maze-puzzle/writeup.md](solves/maze-puzzle/writeup.md) |
