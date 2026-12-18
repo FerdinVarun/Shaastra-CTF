@@ -1,0 +1,4 @@
+challenge: time-capsule
+flag: Shaastra{time.is.not.a.secret.key.2b9f}
+method: key = sha256(str(unix_ms))[:16], AES-128-CBC. Brute-forced every millisecond of 2026-11-28 23:47 IST (note said 11:47 PM Chennai). Found ms=1795889870721 (2026-11-28 23:47:50.721 +05:30).
+script: solve_timecapsule.py

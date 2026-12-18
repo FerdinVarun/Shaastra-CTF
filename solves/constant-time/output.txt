@@ -1,0 +1,4 @@
+challenge: constant-time
+flag: Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
+method: ctaes.py SubBytes is only the affine transform (no GF inverse), making it an affine bijection over GF(2). Entire AES (incl. key schedule) is affine in the key bits. Computed E(P,0) and E(P,e_i) for all 128 key bits with first memo block P; solved 128x128 GF(2) system for key 76bba2c68c5ad5edb0aa0eef76413e46. Decrypted vault.txt.enc.
+outputs: solve_constant_time.py, output.txt
