@@ -1,0 +1,60 @@
+scores: [4452717696241686, 3534266090337218, 3526443611203953, 1504339673485317]
+deal: ZIOTLJSJLTSIOZLOSTIJZTLOZIJSZSOLTJILIZJOST
+seed: 0xda64de4bfd8ac684 0xab2d271d77b70c7a
+windows:
+1 (64): HRRRHRHRRRRHXXLLLHZLHZLLLHXXRRHZHZLLHXRRRRHXRRRRHRHXRRRHXRRHRRRH
+2 (64): HXXLLLHLLLHLHZLLLHZRHXXLLLHRRRHZHXRRRRHXRRHXHRHXRRRHHLLHXRRHLLLH
+3 (64): XRRRRHLLHXRRRHZLLLHXLLHHXRRRRHZRRRHHLLLHXRRHZLHXXLLLHZRRRRRHLLLH
+4 (64): XRHLLHZLLLHXHRRRHRRRRHXLHXHXXLLLHZLLLHLLHZHLLHRRRHXRRRRHRHXXRHLH
+5 (64): ZRRRRHZLLLHZRRRRRHXRRHXRRRRHXHXXLLLHRRRRHLLHZLLLHZRRHLLLHZHXXRRH
+6 (64): RRRHZLHXXRHZRRRRRHHRRRHZLLLHZLLHXXRRRHHZLLLHZHXRRRRHRRHXRHXXLLLH
+7 (64): XRRRRHRHRRRHLLLHXXLLLHZHXHRRRHXXLLLHRRRRHXLLHXXRRHRRRRHLLLHLLLHH
+8 (47): XXLLLHZHRRRHXXRRHRRRRHRHXXLLLHLLLHLLLHXRRHXRRRH
+response:
+{
+  "board": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "........I.",
+    ".OO...S.I.",
+    "JOOSZZSSI.",
+    "#.########"
+  ],
+  "cur": [
+    [
+      8,
+      15
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      17
+    ],
+    [
+      8,
+      18
+    ]
+  ],
+  "cur_kind": "I",
+  "flag": "Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}",
+  "lines": 50,
+  "status": "won",
+  "windows": 7
+}
