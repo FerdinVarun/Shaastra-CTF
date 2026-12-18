@@ -1,10 +1,10 @@
-# Shaastra CTF Prelims Round 2 — Writeups
+﻿# Shaastra CTF Prelims Round 2 â€” Writeups
 
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Event:** Shaastra CTF Prelims Round 2
 - **AI assistant:** AI-assisted solving during the event; full chat/writeup/repo links to be attached in the submission form.
-- **Repository:** <GitHub link>
+- **Repository:** https://github.com/FerdinVarun/Shaastra-CTF
 
 No challenge hints were used.
 
@@ -25,7 +25,7 @@ No challenge hints were used.
 
 ## Unchanged / unsolved at pause
 
-- Every Clue Counts (osint) — not confirmed; evidence points to `Shaastra{NICOLLET_MALL}` but no flag string was verified.
+- Every Clue Counts (osint) â€” not confirmed; evidence points to `Shaastra{NICOLLET_MALL}` but no flag string was verified.
 - Torsion (misc)
 - Maze_puzzle (misc)
 - 404 (web)
