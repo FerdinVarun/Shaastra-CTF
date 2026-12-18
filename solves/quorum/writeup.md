@@ -2,7 +2,6 @@
 
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
-- **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{never.zero.is.never.random.c58e}`
 
 ## Recon
