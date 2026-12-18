@@ -1,38 +1,44 @@
-# Judgment Day / dave (osint)
+# Judgment Day (dave) (osint)
 
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{end.of.the.world.secret}`
+**File:** `resume.pdf`
 
-## Recon
+### What I saw
+A fictional resume of **Dave Synthmort** (born 29 Aug 1997), distributed-systems engineer, GitHub `github.com/Dave-Synthmort`. He is "backend lead for Project TECHCOM (internal, unreleased)" — the project he "can't talk about". Scope: only the resume and accounts it links to.
 
-The attached `resume.pdf` is for **Dave Synthmort**, a distributed-systems engineer born **29 Aug 1997**, with GitHub account `github.com/Dave-Synthmort`.
+### Tools used
+- PDF text extraction (`pypdf`) to read the resume.
+- Web/HTTP lookups on the GitHub account and its repositories (saved under `challenges/dave/` and `solves/dave/`).
+- Python (`unseal_dave.py`) using the sealed-key code from the recovered `genesis` repo.
 
-The resume says he is the backend lead for **Project TECHCOM** (internal, unreleased, details under NDA) — the "project he can't talk about". In line with the challenge scope, we only looked at the attached resume and the public accounts it links to.
+### The cycle
+1. Read the resume: GitHub user `Dave-Synthmort`, DOB 29 Aug 1997, TECHCOM mentioned as the internal project.
+2. Looked at his public repos:
+   - `scheduler-utils` README: "pulled out of the job runner of an internal project (TECHCOM)".
+   - `genesis` README: "Formerly TECHCOM (internal codename). Renamed before the public README. Mostly." and FAQ: "Where are the release keys? Sealed. See `genesis/vault.py`."
+3. `genesis/config.py`: `DAY_ZERO = "1997-08-29T02:14:00"` — matches Dave's birthday.
+4. Checked history/PR data of `genesis`: PR #1 and commits added `.env.example` / `genesis/settings.py`; commit `7932ddb` added a `.env` containing
 
-## Approach
+   ```
+   TECHCOM_RELEASE_KEY=sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e
+   ```
 
-1. Read the resume PDF to get the GitHub username, employer context, and date of birth (29 Aug 1997).
-2. Looked at Dave's public GitHub repositories. The `scheduler-utils` README mentioned it was extracted from the job runner of an internal project called **TECHCOM**.
-3. Found his `genesis` repository, whose README says: "Formerly **TECHCOM** (internal codename). Renamed before the public README. Mostly." The README FAQ also points to `genesis/vault.py` for sealed release keys.
-4. `genesis/config.py` contained `DAY_ZERO = "1997-08-29T02:14:00"` — the date matches Dave's birthday.
-5. In the repository history/PRs, a `.env` file had been committed by mistake and later removed:
-   - PR #1 added `.env.example` and `genesis/settings.py`.
-   - Commit `7932ddb` added `.env` with `TECHCOM_RELEASE_KEY=sealed:1997082902140000d2a6c0de...` and comments: "TECHCOM release key, sealed with genesis.vault. key is the usual (the day it all started)."
-   - Commit `55a22ca` removed `.env`, but it remains visible in history.
-6. `genesis/vault.py` derives the unseal key with PBKDF2-HMAC-SHA256 (salt `genesis/techcom`, 200,000 rounds) and its docstring states the key format is a date `DDMMYYYY`.
-7. Dave's birthday `29 Aug 1997` gives key `29081997`. Running `unseal()` on the recovered sealed blob with that key returned the flag.
+   with the comment "key is the usual (the day it all started)". Commit `55a22ca` later removed `.env`, but it's in history.
+5. Read `genesis/vault.py`: PBKDF2-HMAC-SHA256 (salt `genesis/techcom`, 200000 rounds) and docstring "key: a date, DDMMYYYY".
+6. Used Dave's birthday: `29081997` → `unseal(blob, "29081997")` returned the flag.
 
-## Scripts
+### Dead ends / pivots
+- Tried a few other date formats and the DAY_ZERO date itself; only `DDMMYYYY` (`29081997`) matched the PBKDF2/HMAC check. The repo had been deleted/renamed on the live site, so the PR/commit JSON snapshots in `pr_data/` were what actually exposed the `.env`.
 
-- `solves/dave/unseal_dave.py` — calls `genesis.vault.unseal` with candidate date keys; `29081997` succeeds.
-- `solves/dave/genesis_repo/` — recovered repository source (`genesis/vault.py`, `config.py`, etc.).
-- `solves/dave/scheduler-utils_repo/` — Dave's public repo that led to the TECHCOM connection.
-- `solves/dave/pr_data/` — captured PR/commit/tree data showing the leaked `.env` and sealed key.
-
-## Result
-
+### Result
 ```
 29081997 => 'Shaastra{end.of.the.world.secret}'
 ```
 
+### Ferdin varun B — my run
+I read the resume, followed the GitHub username to `scheduler-utils` and `genesis`, and found the leaked `.env` with the sealed `TECHCOM_RELEASE_KEY` in the repo history. `vault.py` says the key is a DDMMYYYY date, and the resume gives Dave's birthday 29 Aug 1997 → `29081997`.
+
+### Thilak C — my run
+I checked the `genesis/config.py` `DAY_ZERO` and PR/commit JSON, then independently ran `unseal_dave.py` with `29081997` to verify the HMAC passed and the flag printed.

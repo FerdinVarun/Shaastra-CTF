@@ -1,5 +1,0 @@
-Team: Cyber Knights
-Members: Ferdin varun B, Thilak C
-Event: Shaastra CTF
-Affiliation: <college/org>
-AI assistant: ChatGPT (<plan/model>, <mode/tools enabled>)

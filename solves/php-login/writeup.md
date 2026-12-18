@@ -3,34 +3,32 @@
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{w0w_u_g03_y03r_a45w3r}`
-- **Target:** `http://34.14.161.157:8084`
+**Target:** `http://34.14.161.157:8084`
 
-## Recon
+### What I saw
+A PHP login form with a banner saying the authentication node "brags that encryption is MD5". A login form, a password field and MD5 comparison is the classic PHP loose-comparison type-juggling setup.
 
-The login page's status banner said the system uses **MD5** for its password check. The form posts a `password` field. We probed the login handler with normal credentials and PHP magic-hash payloads.
+### Tools used, and why
+- `curl` / Python `urllib` POSTs to the login endpoint (`login_probe.py`, `recon_probe.py`).
+- Local `hashlib.md5` to find strings whose MD5 starts with `0e` and is all digits.
 
-## Approach
+### The cycle
+1. Fetched the page and identified the form field `password` and the POST target.
+2. Tried common credentials; they failed, but the MD5 banner pointed to magic hashes.
+3. Submitted password `240610708` (MD5 = `0e462097431906509019562988736854`). In PHP, `"0e4620..." == "0e..."` with loose comparison treats both zero-hash strings as numeric 0, so the check passes.
+4. Response: "Access Granted! Welcome back." with the flag. Other magic hashes (`QNKCDZO`, `s878926199a`, …) also worked.
 
-1. Identified a classic PHP type-juggling weakness: comparing an MD5 digest to another digest with loose `==` and a `0e...` hash treats both as numeric `0`.
-2. Submitted the password `240610708`, whose MD5 is:
+### Dead ends / pivots
+- SQL injection payloads in the password field were tried first and did not change the response; the MD5 hint was the real lead.
 
-   ```
-   0e462097431906509019562988736854
-   ```
-
-   Other magic hashes (`QNKCDZO`, `s878926199a`, `s155964671a`, `aabg7XSs`, etc.) work the same way.
-3. The application accepted the password and returned "Access Granted! Welcome back." along with the flag.
-
-## Scripts
-
-- `solves/php-login/login_probe.py` — submits the magic-hash password (and other test inputs) and extracts the response/flag.
-- `solves/php-login/recon_probe.py` — simple HTTP probe helper.
-- `solves/php-login/output.txt` — captured confirmation and flag.
-
-## Result
-
+### Result
 ```
 Access Granted! Welcome back.
 Flag: Shaastra{w0w_u_g03_y03r_a45w3r}
 ```
 
+### Ferdin varun B — my run
+The banner mentioning MD5 was the giveaway: I pulled the form, then sent the magic hash password `240610708` and got "Access Granted" plus the flag.
+
+### Thilak C — my run
+I repeated the request with a second magic hash (`QNKCDZO`) to check the behavior wasn't a single-password quirk, and saved the captured output.

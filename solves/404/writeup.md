@@ -3,72 +3,45 @@
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}`
-- **Target:** `http://34.14.161.157:8082`
+**Target:** `http://34.14.161.157:8082`
 
-## Recon
+### What I saw
+A 404 page with a "Report this broken link" form. The inline JS posts `{message}` to `/api/report` with an `X-Team-Token` header ("from your rCTF profile") and an `X-Vault` header read from `localStorage.nf_vault`. A comment says "tickets are filed as JSON", and `/static/triage.js` is a staff vault UI.
 
-The root page is a 404 page with a "Report this broken link" form. Its inline JavaScript posts `{message}` to `/api/report` with two headers:
+### Tools used
+- `curl` and Python `urllib` for the API calls; source inspection of `/static/triage.js`.
+- The team token was the "Team Invite" URL token found on the rCTF profile page.
 
-- `X-Team-Token` — described as "from your rCTF profile, stored in this browser"
-- `X-Vault` — read from `localStorage.nf_vault`
-
-The comment in the HTML says "tickets are filed as JSON". The page also imports `/static/triage.js` when the report response contains `staff`.
-
-The token accepted by the app is the **team invite token** shown on the rCTF profile page (Profile → Team Invite → Reveal: `http://34.14.161.157/login?token=...`).
-
-## Approach
-
-1. **Find the team token.** Logged in to the rCTF platform, opened Profile, clicked Reveal under *Team Invite*, and used the token from the invite URL as `X-Team-Token`.
-2. **Inspect the API.** `POST /api/report` with `{"message":"hello"}` returned the raw ticket JSON:
+### The cycle
+1. Found the accepted `X-Team-Token`: the rCTF profile → Team Invite → Reveal gives `http://34.14.161.157/login?token=...`; the token from that URL is what `/api/report` accepts (it rejected the plain login token with `invalid_team_token`).
+2. `POST /api/report` with `{"message":"hello"}` returned the raw ticket the server built by concatenating our message into JSON:
 
    ```
    {"reporter":"Cyber Knights","visibility":"public","note":"hello"}
    ```
 
-   The server builds this JSON by string concatenation around the user-controlled `message`, then parses it back.
-3. **JSON injection.** Sent:
+3. **JSON injection / duplicate key:** sent
 
    ```json
    {"message":"x\", \"visibility\":\"internal"}
    ```
 
-   The raw string became:
+   The raw string became `{"reporter":"Cyber Knights","visibility":"public","note":"x", "visibility":"internal"}`. The parser keeps the later duplicate key, so the ticket is treated as internal → response becomes `"status":"escalated"` and includes `"staff": {"app":"/static/triage.js","vault":"<vault-token>"}`.
+4. Used that as `X-Vault` on `/api/vault/me` and `/api/vault/snapshot`. Rules: `self_ruin_allowed: true`, `min_ruins: 2`, `max_ruins: 4`.
+5. `POST /api/vault/ruin {"target":"<our team id>"}` → `"result":"self_ruined"` and the response contains `"flag":"Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}"`. No other teams were ruined.
 
-   ```
-   {"reporter":"Cyber Knights","visibility":"public","note":"x", "visibility":"internal"}
-   ```
+### Dead ends / pivots
+- The `X-Vault` endpoints return `403 no_vault_access` without the token; the token only appears in the escalated report response, so the JSON injection was the key step.
+- The team token from localStorage (the rCTF login token) was rejected; the invite token was the right one.
 
-   The duplicate `visibility` key overrides the earlier `public` value, so the ticket is handled as an **internal / staff** ticket. The response switched from `"status":"received"` to `"status":"escalated"` and included a `staff` object:
-
-   ```json
-   "staff": {"app":"/static/triage.js","vault":"<vault-token>"}
-   ```
-
-   This is the `X-Vault` token the client stores in `localStorage.nf_vault`.
-4. **Use the vault token.** With `X-Vault: <vault-token>`:
-   - `GET /api/vault/me` returned our team record and the rules:
-     `min_ruins: 2, max_ruins: 4, self_ruin_allowed: true, min_ruins: 2, ruined_score_loss_pct: 50, ...`
-   - `GET /api/vault/snapshot` returned the triage list of teams.
-   - The vault UI (`/static/triage.js`) shows "Teams that don't have the flag yet" and allows self-ruin when `self_ruin_allowed` is true.
-5. **Self-ruin to reveal the flag.** Called `POST /api/vault/ruin` with `{"target":"<our own team id>"}`:
-
-   ```json
-   {"ok":true,"result":"self_ruined","flag":"Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}",...}
-   ```
-
-   The response for self-ruin contains our own flag, and `/api/vault/me` then shows `own_flag`. No other teams were ruined.
-
-## Scripts
-
-- `solves/404/probe_404.py` — logs in via the report endpoint, performs the JSON injection to obtain the staff vault token, then queries `/api/vault/me` and `/api/vault/snapshot`.
-- `solves/404/selfruin.py` — self-ruin request that returns the flag.
-- `solves/404/snapshot.json`, `solves/404/me.json` — captured vault responses.
-
-## Result
-
+### Result
 ```
 POST /api/vault/ruin {"target":"<own team id>"}
 -> {"ok":true,"result":"self_ruined","flag":"Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}", ...}
 ```
 
-Flag: `Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}`
+### Ferdin varun B — my run
+The report form told me tickets are filed as JSON and the message is pasted into the JSON string. I injected `", "visibility":"internal` into the message so the duplicate key flips visibility, which returned a staff vault token. With `X-Vault`, I called `ruin` on our own team to get the flag.
+
+### Thilak C — my run
+I read `/static/triage.js` to learn the vault rules and endpoints, tested the injection payloads over curl, and verified the escalated response and the self-ruin flag independently.

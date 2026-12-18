@@ -3,78 +3,44 @@
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}`
-- **Target:** `http://34.14.161.157:8083`
+**Target:** `http://34.14.161.157:8083`
 
-## Recon
+### What I saw
+A static marketing site served by Werkzeug (Flask). The description: employee badge on the internal API, manager-only secret, API shipped in a hurry, developers didn't clean up after themselves. Probing paths found `/graphql` responding (GET error "Must provide query string", POST with `{__typename}` → `Query`).
 
-The marketing page is static. Probing common paths found a GraphQL endpoint at `/graphql` (a GET returns `Must provide query string.`, a POST with `{__typename}` returns `Query`).
+### Tools used
+- Python `urllib` GraphQL client (`gql_introspect.py`, `gql_probe.py`, `gql_exploit.py`), curl for path probing.
+- Session cookie (Flask signed cookie) is returned in `Set-Cookie`; the scripts pass it back via `Cookie`.
 
-An introspection query returned the full schema:
+### The cycle
+1. Ran a standard GraphQL introspection query on `/graphql`. Schema:
 
-```graphql
-type Query {
-  me: String
-  companySecret: String
-  debugSqlQuery(query: String): String
-  internalLogViewer(date: String, file: String): [String]
-  adminPanelConfig(token: String): String
-  serverTime: String
-  listActiveSessions(filter: String): [String]
-  systemVersion: String
-}
-type Mutation {
-  updateMetadata(metadataJson: String!): UpdateMetadata
-  promoteToManager: PromoteToManager
-  resetPassword(email: String): ResetPassword
-  uploadAvatar(filename: String, imageData: String): UploadAvatar
-  legacyLogin(password: String, username: String): LegacyLogin
-}
-```
-
-The challenge text says the real secret is "strictly for managers", the API was shipped in a hurry, and "not every developer cleaned up after themselves". The current user is `guest_employee` with role `EMPLOYEE`. Calling `companySecret` directly returns `Access Denied: Managers Only.`
-
-## Approach
-
-1. **Introspect `/graphql`** with the standard `__schema` query to list all queries and mutations.
-2. `me` returned:
-
-   ```
-   User: guest_employee | Role: EMPLOYEE | Metadata: {"theme": "light", "notifications": true}
-   ```
-
-   so the session stores user metadata and role.
-3. Tried `promoteToManager` — rejected with:
-
-   ```
-   Unauthorized: You must be a Manager or in Debug Mode.
-   ```
-
-4. Tried `updateMetadata(metadataJson: "{\"role\":\"MANAGER\"}")`. The server validated the config keys:
+   - Query: `me`, `companySecret`, `debugSqlQuery(query)`, `internalLogViewer(date, file)`, `adminPanelConfig(token)`, `serverTime`, `listActiveSessions(filter)`, `systemVersion`
+   - Mutation: `updateMetadata(metadataJson)`, `promoteToManager`, `resetPassword(email)`, `uploadAvatar(filename, imageData)`, `legacyLogin(password, username)`
+2. `me` → `User: guest_employee | Role: EMPLOYEE | Metadata: {"theme":"light","notifications":true}`.
+3. `companySecret` → "Access Denied: Managers Only." `promoteToManager` → "Unauthorized: You must be a Manager or in Debug Mode."
+4. Tried `updateMetadata(metadataJson: "{\"role\":\"MANAGER\"}")` → the server validated the keys:
 
    ```
    Invalid Config Key: 'role'. Allowed keys are: ['theme', 'notifications', 'debug_mode']
    ```
 
-   `debug_mode` is an allowed key — the leftover developer setting.
-5. Sent `updateMetadata(metadataJson: "{\"debug_mode\": true}")` and reused the returned Flask session cookie (the session cookie stores the metadata; the server reissues it with each response).
-6. With `debug_mode` active, called `promoteToManager`, which succeeded with `newRole: "MANAGER"` and updated the session role.
-7. Queried `companySecret` with the manager session:
+   That `debug_mode` key is the leftover developer setting.
+5. Sent `updateMetadata(metadataJson: "{\"debug_mode\": true}")`, kept the reissued session cookie, then called `promoteToManager` → `newRole: "MANAGER"`.
+6. Queried `companySecret` with the manager session → flag.
 
-   ```
-   {"data":{"companySecret":"Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}"}}
-   ```
+### Dead ends / pivots
+- The SQL debug query was disabled by policy; the log viewer had no interesting files. The metadata-key error message was what pointed to `debug_mode`.
 
-## Scripts
-
-- `solves/aetherion-dynamics/gql_introspect.py` — full GraphQL schema introspection.
-- `solves/aetherion-dynamics/gql_probe.py` — probes queries/mutations and shows the session cookie structure.
-- `solves/aetherion-dynamics/gql_exploit.py` — sets `debug_mode` via `updateMetadata`, calls `promoteToManager`, then reads `companySecret`.
-- `solves/aetherion-dynamics/introspection.json` — raw introspection result.
-
-## Result
-
+### Result
 ```
-updateMetadata({"debug_mode": true})  -> ok
-promoteToManager                      -> newRole: MANAGER
-companySecret                         -> Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}
+updateMetadata({"debug_mode": true}) -> ok
+promoteToManager                     -> newRole: MANAGER
+companySecret                        -> Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}
 ```
+
+### Ferdin varun B — my run
+I found `/graphql` by probing, introspected the schema, and saw `updateMetadata` / `promoteToManager`. The `promoteToManager` error mentioned "Debug Mode", the metadata key validation then showed `debug_mode` is allowed, so I set it, promoted to manager, and read `companySecret`.
+
+### Thilak C — my run
+I re-ran the three-step exploit from a clean session, checking the cookie was carried between requests, and confirmed the same flag.

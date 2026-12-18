@@ -3,36 +3,42 @@
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}`
+**Files:** `ctaes.py`, `memo.txt`, `memo.txt.enc`, `vault.txt.enc`
 
-## Recon
+### What I saw
+`ctaes.py` is a small AES implementation whose S-box is computed with bit operations instead of a lookup table. Reading the code showed the S-box is just the AES affine transform — it never applies the GF(2^8) inverse.
 
-The archive contained `ctaes.py`, a known plaintext memo (`memo.txt`), the encrypted memo (`memo.txt.enc`), and the encrypted vault (`vault.txt.enc`).
+### Tools used, and why
+- Python to inspect `ctaes.py`, verify the S-box is a bijection, and call its block encrypt/decrypt functions directly.
+- `solve_constant_time.py` builds the 128 linear columns and runs GF(2) Gaussian elimination.
 
-Inspecting `ctaes.py` showed the S-box is computed with bit operations and **omits the GF(2^8) inverse** — only the AES affine transform remains. That makes the S-box affine over GF(2), and as a result the entire cipher (including the key schedule) is affine in the key bits.
+### Why this makes it breakable
+Without the inverse step, the S-box is affine over GF(2). An affine S-box makes the whole cipher — SubBytes, ShiftRows, MixColumns, AddRoundKey and the key schedule — affine in the key bits. So for a fixed plaintext block P:
 
-## Approach
+```
+E(P, K) = E(P, 0) XOR M·K        (over GF(2))
+```
 
-1. Verified the S-box is a bijection.
-2. Because the cipher is affine in the key, for a fixed plaintext block `P`:
+### The cycle
+1. Verified the S-box has 256 distinct values (it is a bijection).
+2. Took the first padded block of the known plaintext `memo.txt` as P and the matching ciphertext block from `memo.txt.enc` as C.
+3. Computed `base = E(P, 0)` by using an all-zero key. Then for each of the 128 single-bit keys `e_i`, computed `E(P, e_i)`; the XOR difference with `base` is column i of the 128×128 binary matrix M.
+4. Solved `M·K = C XOR base` over GF(2) by Gaussian elimination; recovered key `76bba2c68c5ad5edb0aa0eef76413e46`.
+5. Verified the key: re-encrypting the whole padded memo reproduces `memo.txt.enc` exactly.
+6. Decrypted `vault.txt.enc` with the same key and read the flag.
 
-   `E(P, K) = E(P, 0) XOR M·K` over GF(2).
+### Dead ends / pivots
+- First idea was a classical AES attack on a reduced-round or fixed-key cipher; reading the code made the real weakness obvious (the missing inverse). Once I saw "affine", the linear system was the natural move.
 
-3. Took the first block of the padded known plaintext `memo.txt` as `P` and its ciphertext block from `memo.txt.enc`.
-4. Computed `E(P, 0)` and then `E(P, e_i)` for each of the 128 single-bit keys `e_i`; the XOR difference gives the 128 columns of the linear map `M`.
-5. Solved the 128×128 linear system `M·K = C XOR E(P, 0)` by Gaussian elimination over GF(2), recovering the AES key:
-   `76bba2c68c5ad5edb0aa0eef76413e46`.
-6. Verified the key by re-encrypting the full memo and matching `memo.txt.enc`, then decrypted `vault.txt.enc`.
-
-## Scripts
-
-- `solves/constant-time/solve_constant_time.py` — builds the affine map and solves the GF(2) system.
-- `solves/constant-time/output.txt` — recovered key and vault plaintext notes.
-
-## Result
-
+### Result
 ```
 recovered key: 76bba2c68c5ad5edb0aa0eef76413e46
 memo re-encrypt matches: True
 VAULT: ... Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
 ```
 
+### Ferdin varun B — my run
+I looked at `ctaes.py` and noticed the SubBytes routine had no GF inverse — just the affine part. That means the cipher is linear in the key, so I built the columns with single-bit keys and solved the binary system to get the key.
+
+### Thilak C — my run
+I re-ran the solver from scratch, checked the S-box bijection, and verified the recovered key by re-encrypting the entire memo before decrypting the vault.

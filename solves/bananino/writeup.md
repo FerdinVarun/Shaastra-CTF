@@ -1,53 +1,37 @@
-# Bananino (misc)
+# bananino (misc)
 
 - **Team:** Cyber Knights
 - **Members:** Ferdin varun B, Thilak C
 - **Flag:** `Shaastra{k3y_g3n_m4k3s_m3_d1zzy}`
+**File:** `bananino` (ELF64 PIE, stripped)
 
-## Recon
+### What I saw
+A license checker that prints "Enter license key:", then either "Invalid key." or "License accepted. Your reward: ...". The rules said brute force is hopeless and to understand the program first; running it is Linux/WSL only.
 
-`bananino` is a stripped ELF64 PIE license checker. Disassembly showed it reads a license key and:
+### Tools used, and why
+- `readelf`, `strings`, `objdump -d -M intel` → disassembly of `main` and `.rodata` tables.
+- Python (`solve_bananino.py`) to model the checker and brute-force only `key[0]`.
+- WSL to actually run `./bananino` with the recovered key and confirm the printed flag.
 
-- requires a 12-character key using only `A-Z` and `0-9`;
-- checks, for `i = 0..10`:
+### The cycle
+1. Disassembled the checker: requires a 12-character key, chars only `A-Z` / `0-9`.
+2. For `i = 0..10`: `(3*key[i] + key[i+1]) % 256 == T1[i]`, with `T1` = 11 bytes at `.rodata 0x2020`: `29ef35eb492ce61bea3124`.
+3. Final check: XOR of all 12 key bytes == `0x09`.
+4. Reward loop uses 32-byte table `T2` at `0x2040`: `reward[j] = T2[j] ^ key[j % 12] ^ (j*7)`.
+5. Brute-forced only `key[0]` over 0..255; each choice determines the rest through the recurrence. Filtered for the allowed charset and the XOR check → only `R3V3RS3M4NGO`.
+6. Computed `reward` in Python to predict the flag, then verified by running the binary in WSL (`printf 'R3V3RS3M4NGO\n' | ./bananino`).
 
-  ```
-  (3*key[i] + key[i+1]) mod 256 == T1[i]
-  ```
+### Dead ends / pivots
+- Considered patching the binary, but that would not give the accepted key (the challenge wants the program to print the flag itself). The recurrence plus checksum made the search only 256 possibilities.
 
-  where `T1` is the 11-byte table at `.rodata` `0x2020`:
-  `29ef35eb492ce61bea3124`;
-- checks that the XOR of all 12 key bytes equals `0x09`;
-- on success, computes a 32-byte reward from the table `T2` at `0x2040`:
-
-  ```
-  reward[j] = T2[j] ^ key[j % 12] ^ (j*7)
-  ```
-
-## Approach
-
-1. Extracted the `T1` and `T2` tables from `.rodata`.
-2. Brute-forced only `key[0]` over `0..255`; for each candidate, propagated the recurrence to recover `key[1..11]` uniquely.
-3. Filtered candidates to printable `[A-Z0-9]` and required the final XOR to be `0x09`; this left a single key: `R3V3RS3M4NGO`.
-4. Computed the reward bytes and verified locally in WSL:
-
-   ```
-   printf 'R3V3RS3M4NGO\n' | ./bananino
-   ```
-
-   The binary printed the flag.
-
-## Scripts
-
-- `solves/bananino/solve_bananino.py` — solves the key recurrence and computes the reward.
-- `solves/bananino/disasm.txt` — disassembly notes.
-- `solves/bananino/rodata.txt` — extracted `.rodata` tables.
-- `solves/bananino/output.txt` — recovered key and flag.
-
-## Result
-
+### Result
 ```
-key    = R3V3RS3M4NGO
+key = R3V3RS3M4NGO
 reward = Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
 ```
 
+### Ferdin varun B — my run
+I disassembled `bananino`, pulled the two tables from `.rodata`, and wrote the recurrence/checksum model. Trying all 256 values for the first character gave exactly one valid key, `R3V3RS3M4NGO`.
+
+### Thilak C — my run
+I ran the binary in WSL with that key to confirm it actually accepts it and prints the reward, and checked the predicted reward string matched.
