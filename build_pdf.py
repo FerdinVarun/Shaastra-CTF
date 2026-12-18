@@ -86,6 +86,8 @@ def make_table(rows):
     ]))
     return t
 
+BREAK_ON_H1 = True
+
 def parse(md):
     lines = md.split("\n")
     story = []
@@ -122,8 +124,9 @@ def parse(md):
                 first_h1 = False
                 story.append(Paragraph(inline(txt), styles["h1"]))
             else:
-                # each challenge starts on a new page
-                story.append(PageBreak())
+                # each challenge starts on a new page (detailed PDF) or just gets a rule (simple PDF)
+                if BREAK_ON_H1:
+                    story.append(PageBreak())
                 story.append(Paragraph(inline(txt), styles["h1"]))
         elif ln.strip() == "---":
             story.append(HRFlowable(width="100%", thickness=0.7, color=colors.HexColor("#c7ced9"), spaceBefore=4, spaceAfter=4))

@@ -8,7 +8,10 @@
 
 No challenge hints were used.
 
-> **Final deliverable:** [`Shaastra_CTF_Writeup_CyberKnights.pdf`](Shaastra_CTF_Writeup_CyberKnights.pdf) (compiled from [`FINAL_WRITEUP.md`](FINAL_WRITEUP.md)) — full narrative writeups with tools used, reasoning and iteration cycle per challenge, plus separate sections for Ferdin varun B and Thilak C. Per-challenge copies are in `solves/<challenge>/writeup.md`.
+> **Final deliverables:**
+> - Simple writeup (all 16 challenges, concise): [`Shaastra_CTF_Writeup_Simple.pdf`](Shaastra_CTF_Writeup_Simple.pdf) — source [`SIMPLE_WRITEUP.md`](SIMPLE_WRITEUP.md)
+> - Detailed writeup (tools, reasoning cycle, separate member sections): [`Shaastra_CTF_Writeup_CyberKnights.pdf`](Shaastra_CTF_Writeup_CyberKnights.pdf) — source [`FINAL_WRITEUP.md`](FINAL_WRITEUP.md)
+> - Per-challenge writeups: `solves/<challenge>/writeup.md`
 
 ## Solved challenges
 
