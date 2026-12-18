@@ -1,7 +1,7 @@
 # Constant Time (crypto)
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}`
 

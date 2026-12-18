@@ -1,7 +1,7 @@
 # Php Login (web)
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{w0w_u_g03_y03r_a45w3r}`
 - **Target:** `http://34.14.161.157:8084`

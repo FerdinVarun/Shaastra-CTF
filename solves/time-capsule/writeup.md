@@ -1,7 +1,7 @@
 # Time Capsule (crypto)
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{time.is.not.a.secret.key.2b9f}`
 

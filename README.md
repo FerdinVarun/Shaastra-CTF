@@ -1,7 +1,7 @@
 # Shaastra CTF — Team Working Directory
 
-Team: <team name>
-Members: <name1>, <name2>
+Team: Cyber Knights
+Members: Ferdin varun B, Thilak C
 
 ## Structure
 

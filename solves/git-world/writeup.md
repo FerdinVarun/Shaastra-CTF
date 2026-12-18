@@ -1,7 +1,7 @@
 # Git World (osint)
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{m@ster_!n_g1t_commit}`
 

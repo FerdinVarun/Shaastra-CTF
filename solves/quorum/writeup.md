@@ -1,7 +1,7 @@
 # Quorum (crypto)
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **AI chat:** <shared chat link>
 - **Flag:** `Shaastra{never.zero.is.never.random.c58e}`
 

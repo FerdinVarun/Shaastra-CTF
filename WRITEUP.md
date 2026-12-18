@@ -1,7 +1,7 @@
 # Shaastra CTF Prelims Round 2 — Writeups
 
-- **Team:** <team name>
-- **Members:** <name1>, <name2>
+- **Team:** Cyber Knights
+- **Members:** Ferdin varun B, Thilak C
 - **Event:** Shaastra CTF Prelims Round 2
 - **AI assistant:** AI-assisted solving during the event; full chat/writeup/repo links to be attached in the submission form.
 - **Repository:** <GitHub link>
