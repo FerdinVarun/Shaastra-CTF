@@ -36,6 +36,3 @@ memo re-encrypt matches: True
 VAULT: ... Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

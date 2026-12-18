@@ -44,6 +44,3 @@ Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}
 [+] SUCCESS
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

@@ -44,6 +44,3 @@ The archive contained a git repository `gitquestion` with a working tree file `m
 Shaastra{m@ster_!n_g1t_commit}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all commands and captured outputs are included in this repository.

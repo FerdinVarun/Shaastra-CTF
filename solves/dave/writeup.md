@@ -36,6 +36,3 @@ The resume says he is the backend lead for **Project TECHCOM** (internal, unrele
 29081997 => 'Shaastra{end.of.the.world.secret}'
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

@@ -44,6 +44,3 @@ PRIZE VAULT // release code
 code: Shaastra{never.zero.is.never.random.c58e}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

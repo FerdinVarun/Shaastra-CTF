@@ -34,6 +34,3 @@ Access Granted! Welcome back.
 Flag: Shaastra{w0w_u_g03_y03r_a45w3r}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

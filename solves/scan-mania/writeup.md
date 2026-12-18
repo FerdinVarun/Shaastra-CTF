@@ -45,6 +45,3 @@ The archive contained a 100 MB disk image `diskkkk.img`. A quick partition scan 
 Shaastra{Th!s_1s + _the_fl@g}  ->  Shaastra{Th!s_1s_the_fl@g}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

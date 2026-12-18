@@ -32,6 +32,3 @@ FOUND ms = 1795889870721
 Shaastra{time.is.not.a.secret.key.2b9f}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.

@@ -51,6 +51,3 @@ key    = R3V3RS3M4NGO
 reward = Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
 ```
 
-## AI usage
-
-Solved during the event with AI assistance; all scripts and captured outputs are included in this repository.
