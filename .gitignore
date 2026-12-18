@@ -8,3 +8,8 @@ CONTEXT.md
 
 # large challenge artifacts
 challenges/
+
+# python cache
+__pycache__/
+*.pyc
+
