@@ -1,0 +1,10 @@
+﻿# downloads and extraction artifacts
+challenges/**/*_extracted/
+challenges/**/*.zip
+challenges/**/*.tar.gz
+challenges/**/*.img
+# local working notes (contains team token)
+CONTEXT.md
+
+# large challenge artifacts
+challenges/
