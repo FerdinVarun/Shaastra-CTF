@@ -647,14 +647,13 @@ HEADER = """# Shaastra CTF Prelims Round 2 — Final Writeup
 
 ## How this document is organised
 
-- **Part A — Ferdin varun B** and **Part B — Thilak C**: separate sections, one per team member, each giving that member's own account of every challenge.
-- **Part C — Combined detailed challenge writeups**: for every challenge —
+For every challenge there is:
 
-  1. **What I saw** — the challenge surface (files, service, description).
-  2. **Tools used, and why** — every tool/technique and the reason it was chosen.
-  3. **The cycle** — the actual iterations: hypothesis → tried → observation → next step, including dead ends.
-  4. **Result** — the command/output that shows the flag.
-  5. **Member sections** — separate first-person accounts from **Ferdin varun B** and **Thilak C**.
+1. **What I saw** — the challenge surface (files, service, description).
+2. **Tools used, and why** — every tool/technique and the reason it was chosen.
+3. **The cycle** — the actual iterations: hypothesis → tried → observation → next step, including dead ends.
+4. **Result** — the command/output that shows the flag.
+5. **Member sections** — separate first-person accounts from **Ferdin varun B** and **Thilak C**.
 
 ### Overview of all 16 solved challenges
 
@@ -697,20 +696,7 @@ def part_md(letter, name, intro, idx):
 
 def build_markdown():
     overview_rows = overview()
-    parts = [
-        HEADER + overview_rows + "\n",
-        "---\n\n## Document map\n\n"
-        "- **Part A — Ferdin varun B:** my account of every challenge (recon, tools, reasoning, how I got to the flag).\n"
-        "- **Part B — Thilak C:** my account of every challenge (independent check, re-run and verification of each flag).\n"
-        "- **Part C — Combined detailed writeups:** the full per-challenge writeups (what I saw, tools used and why, the cycle, dead ends, result).\n",
-    ]
-    fa = ("I was the primary analyst on each challenge: reading the challenge surface, choosing the tools, "
-          "iterating on the exploit/solver, and producing the flag and scripts. Below is my run for every challenge, one by one.")
-    tb = ("My role was the independent check for each challenge: reproducing the environment, re-running the scripts, "
-          "re-deriving the key step (offset, key, decode, model), and confirming the same flag came out. Below is my run for every challenge.")
-    parts.append(part_md("A", "Ferdin varun B", fa, 0))
-    parts.append(part_md("B", "Thilak C", tb, 1))
-    parts.append("\n---\n\n# Part C — Combined detailed challenge writeups\n")
+    parts = [HEADER + overview_rows + "\n"]
     parts.append("\n".join(challenge_md(c, i) for i, c in enumerate(CHALLENGES, 1)))
     return "\n".join(parts) + "\n"
 
