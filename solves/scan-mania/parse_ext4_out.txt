@@ -1,0 +1,24 @@
+﻿BS 1024 FIRST 1 inodes 25376 ipg 1952 isize 256 desc 64 groups 13
+inode_tables [285, 773, 1261, 1749, 2237, 2725, 3213, 3701, 4189, 4677, 5165, 5653, 6141]
+DIR  -> Desktop inode=11 type=2
+DIR /Desktop -> a.out inode=13 type=1
+  FILE /Desktop/a.out inode 13 size 16784 mode 0o100755
+DIR /Desktop -> adder.exe inode=14 type=1
+  FILE /Desktop/adder.exe inode 14 size 47628 mode 0o100750
+DIR /Desktop -> notasecret.sh inode=15 type=1
+  FILE /Desktop/notasecret.sh inode 15 size 853 mode 0o100644
+DIR  -> Documents inode=1953 type=2
+DIR /Documents -> funnyspeech.txt inode=16 type=1
+  FILE /Documents/funnyspeech.txt inode 16 size 639 mode 0o100644
+DIR /Documents -> oishimono ga tabetayi.txt inode=17 type=1
+  FILE /Documents/oishimono ga tabetayi.txt inode 17 size 988 mode 0o100644
+DIR /Documents -> my diary.txt inode=18 type=1
+  FILE /Documents/my diary.txt inode 18 size 1068 mode 0o100644
+DIR  -> Music inode=1954 type=2
+DIR /Music -> Mzg1ODMxNTIzMzg1ODM3_JzthsfvUY24.MP3 inode=19 type=1
+  FILE /Music/Mzg1ODMxNTIzMzg1ODM3_JzthsfvUY24.MP3 inode 19 size 3378910 mode 0o100644
+DIR  -> Pictures inode=3905 type=2
+DIR /Pictures -> window.png inode=20 type=1
+  FILE /Pictures/window.png inode 20 size 4494266 mode 0o100750
+DIR /Pictures -> flag inode=21 type=1
+  FILE /Pictures/flag inode 21 size 746710 mode 0o100750

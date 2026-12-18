@@ -1,0 +1,248 @@
+[
+  {
+    "sha": "7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+    "node_id": "C_kwDOWWVnhNoAKDc5MzJkZGJjMmM2YTI1OGI1ZDlkMzhkMDUxMTZkOTI5N2NiNjJmYWY",
+    "commit": {
+      "author": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-01T22:13:49Z"
+      },
+      "committer": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-01T22:13:49Z"
+      },
+      "message": "add local dev config",
+      "tree": {
+        "sha": "5a928ebc9ab6a616954d0c294ae9a22c3c13a060",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/5a928ebc9ab6a616954d0c294ae9a22c3c13a060"
+      },
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/commits/7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+    "html_url": "https://github.com/Dave-Synthmort/genesis/commit/7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+    "comments_url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/7932ddbc2c6a258b5d9d38d05116d9297cb62faf/comments",
+    "author": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a650dbcfc6dede9fc28402552e6bbe09d597fe18",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/a650dbcfc6dede9fc28402552e6bbe09d597fe18",
+        "html_url": "https://github.com/Dave-Synthmort/genesis/commit/a650dbcfc6dede9fc28402552e6bbe09d597fe18"
+      }
+    ]
+  },
+  {
+    "sha": "55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+    "node_id": "C_kwDOWWVnhNoAKDU1YTIyY2E1NGU1Y2M3M2Y3ZjE2ZWU5OTE5ZDc1YzM1M2YwZmY3OTg",
+    "commit": {
+      "author": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-02T05:29:09Z"
+      },
+      "committer": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-02T05:29:09Z"
+      },
+      "message": "oops",
+      "tree": {
+        "sha": "7ea21d2949251e3c50ef6b75116793223dd9fc2e",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/7ea21d2949251e3c50ef6b75116793223dd9fc2e"
+      },
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/commits/55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+    "html_url": "https://github.com/Dave-Synthmort/genesis/commit/55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+    "comments_url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/55a22ca54e5cc73f7f16ee9919d75c353f0ff798/comments",
+    "author": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/7932ddbc2c6a258b5d9d38d05116d9297cb62faf",
+        "html_url": "https://github.com/Dave-Synthmort/genesis/commit/7932ddbc2c6a258b5d9d38d05116d9297cb62faf"
+      }
+    ]
+  },
+  {
+    "sha": "2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "node_id": "C_kwDOWWVnhNoAKDI0MTJkMjZhZWM3YjNlY2RjZjhiZjE4OTFhODBjMGQwMmUwM2E4OWQ",
+    "commit": {
+      "author": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-03T05:30:24Z"
+      },
+      "committer": {
+        "name": "Dave Synthmort",
+        "email": "davesynthmort@gmail.com",
+        "date": "2026-12-03T05:30:24Z"
+      },
+      "message": "add .env.example and load settings from the environment",
+      "tree": {
+        "sha": "c5582799118886bc8793f3bb10bec860b30f1d4e",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/c5582799118886bc8793f3bb10bec860b30f1d4e"
+      },
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/commits/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "html_url": "https://github.com/Dave-Synthmort/genesis/commit/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "comments_url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/comments",
+    "author": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "Dave-Synthmort",
+      "id": 369868661,
+      "node_id": "U_kgDOFgu_dQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369868661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dave-Synthmort",
+      "html_url": "https://github.com/Dave-Synthmort",
+      "followers_url": "https://api.github.com/users/Dave-Synthmort/followers",
+      "following_url": "https://api.github.com/users/Dave-Synthmort/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dave-Synthmort/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dave-Synthmort/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dave-Synthmort/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dave-Synthmort/orgs",
+      "repos_url": "https://api.github.com/users/Dave-Synthmort/repos",
+      "events_url": "https://api.github.com/users/Dave-Synthmort/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dave-Synthmort/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+        "url": "https://api.github.com/repos/Dave-Synthmort/genesis/commits/55a22ca54e5cc73f7f16ee9919d75c353f0ff798",
+        "html_url": "https://github.com/Dave-Synthmort/genesis/commit/55a22ca54e5cc73f7f16ee9919d75c353f0ff798"
+      }
+    ]
+  }
+]

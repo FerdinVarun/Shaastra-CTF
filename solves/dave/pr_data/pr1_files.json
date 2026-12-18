@@ -1,0 +1,38 @@
+[
+  {
+    "sha": "ba310494907a532fb954b51b3db71b5318308b5b",
+    "filename": ".env.example",
+    "status": "added",
+    "additions": 6,
+    "deletions": 0,
+    "changes": 6,
+    "blob_url": "https://github.com/Dave-Synthmort/genesis/blob/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/.env.example",
+    "raw_url": "https://github.com/Dave-Synthmort/genesis/raw/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/.env.example",
+    "contents_url": "https://api.github.com/repos/Dave-Synthmort/genesis/contents/.env.example?ref=2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "patch": "@@ -0,0 +1,6 @@\n+APP_ENV=development\n+LOG_LEVEL=info\n+DB_NAME=\n+DB_USER=\n+DB_PASSWORD=\n+SELF_AWARENESS_THRESHOLD=0.60"
+  },
+  {
+    "sha": "b2621a9c641b28fdca9e428b1dd247686027dadb",
+    "filename": ".gitignore",
+    "status": "modified",
+    "additions": 3,
+    "deletions": 0,
+    "changes": 3,
+    "blob_url": "https://github.com/Dave-Synthmort/genesis/blob/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/.gitignore",
+    "raw_url": "https://github.com/Dave-Synthmort/genesis/raw/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/.gitignore",
+    "contents_url": "https://api.github.com/repos/Dave-Synthmort/genesis/contents/.gitignore?ref=2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "patch": "@@ -2,4 +2,7 @@ __pycache__/\n *.pyc\n .venv/\n *.db\n+.env\n .pytest_cache/\n+.env.*\n+!.env.example"
+  },
+  {
+    "sha": "e71cbd034d1311673c34f9f36997fc5bc8a14001",
+    "filename": "genesis/settings.py",
+    "status": "added",
+    "additions": 5,
+    "deletions": 0,
+    "changes": 5,
+    "blob_url": "https://github.com/Dave-Synthmort/genesis/blob/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/genesis%2Fsettings.py",
+    "raw_url": "https://github.com/Dave-Synthmort/genesis/raw/2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d/genesis%2Fsettings.py",
+    "contents_url": "https://api.github.com/repos/Dave-Synthmort/genesis/contents/genesis%2Fsettings.py?ref=2412d26aec7b3ecdcf8bf1891a80c0d02e03a89d",
+    "patch": "@@ -0,0 +1,5 @@\n+import os\n+\n+\n+def env(key: str, default: str | None = None) -> str | None:\n+    return os.environ.get(key, default)"
+  }
+]

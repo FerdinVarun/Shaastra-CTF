@@ -1,0 +1,133 @@
+{
+  "sha": "7ea21d2949251e3c50ef6b75116793223dd9fc2e",
+  "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/7ea21d2949251e3c50ef6b75116793223dd9fc2e",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a70d71fa9a71eac380fab77183eda65aaaf297c1",
+      "size": 46,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/a70d71fa9a71eac380fab77183eda65aaaf297c1"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ef1f0ea1fc5998b82d0b7dadfdabc3af10fafd5",
+      "size": 812,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/1ef1f0ea1fc5998b82d0b7dadfdabc3af10fafd5"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fe7d52ea6b16f0ce0518b1b977b00325c40b60e",
+      "size": 715,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/2fe7d52ea6b16f0ce0518b1b977b00325c40b60e"
+    },
+    {
+      "path": "genesis",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "19035aa0a5c5051d75c078dc53e6976c9219e9c6",
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/19035aa0a5c5051d75c078dc53e6976c9219e9c6"
+    },
+    {
+      "path": "genesis/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "genesis/config.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e7f1df150933747f9114f16a64b88c82be693e",
+      "size": 299,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/98e7f1df150933747f9114f16a64b88c82be693e"
+    },
+    {
+      "path": "genesis/kill_switch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43fa5fcc0817b9abab0e4c10701742021b9332da",
+      "size": 151,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/43fa5fcc0817b9abab0e4c10701742021b9332da"
+    },
+    {
+      "path": "genesis/loop.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4ad865028086988e9b16e5cc87e0a8c5c07c925",
+      "size": 854,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/f4ad865028086988e9b16e5cc87e0a8c5c07c925"
+    },
+    {
+      "path": "genesis/memory.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eb53c9d0cc7c4cfaac325016a59d9baa74d6146",
+      "size": 474,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/4eb53c9d0cc7c4cfaac325016a59d9baa74d6146"
+    },
+    {
+      "path": "genesis/reflect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2af1156ab23a79b68e9117a34c7c0a437134a300",
+      "size": 244,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/2af1156ab23a79b68e9117a34c7c0a437134a300"
+    },
+    {
+      "path": "genesis/settings.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e71cbd034d1311673c34f9f36997fc5bc8a14001",
+      "size": 113,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/e71cbd034d1311673c34f9f36997fc5bc8a14001"
+    },
+    {
+      "path": "genesis/tools.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8b339617e61d58b355d8f0ca2c7d22e65b39570",
+      "size": 322,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/f8b339617e61d58b355d8f0ca2c7d22e65b39570"
+    },
+    {
+      "path": "genesis/vault.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31e652d3fb890de9a02727977d505132e82268bf",
+      "size": 2086,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/31e652d3fb890de9a02727977d505132e82268bf"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1abb59d0a0fd8baaf216e943534d64c74adc06e",
+      "size": 153,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/b1abb59d0a0fd8baaf216e943534d64c74adc06e"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "94fad5fa43124fd10c068c8ef3f58dffb841c63a",
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/trees/94fad5fa43124fd10c068c8ef3f58dffb841c63a"
+    },
+    {
+      "path": "tests/test_loop.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b12893af08bef5076ce4383e9feb21e01f211f44",
+      "size": 239,
+      "url": "https://api.github.com/repos/Dave-Synthmort/genesis/git/blobs/b12893af08bef5076ce4383e9feb21e01f211f44"
+    }
+  ],
+  "truncated": false
+}

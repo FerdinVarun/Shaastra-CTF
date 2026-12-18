@@ -1,0 +1,1 @@
+﻿php-login solved via PHP MD5 magic-hash type juggling. Password 240610708 (also QNKCDZO, s878926199a, etc.) returned: Access Granted! Welcome back. Flag: Shaastra{w0w_u_g03_y03r_a45w3r}

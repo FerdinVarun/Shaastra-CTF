@@ -1,0 +1,15 @@
+Challenge: bananino
+Flag: Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
+License key: R3V3RS3M4NGO
+
+Method:
+- Disassembled ELF64 PIE (stripped). Checker requires 12-char key, chars in [A-Z0-9].
+- Constraints: for i=0..10: (3*key[i] + key[i+1]) mod 256 == T1[i]
+  where T1 = 29ef35eb492ce61bea3124 (rodata 0x2020).
+- Final check: XOR of all 12 key bytes == 0x09.
+- Brute-forced key[0] 0..255, propagated recurrence, filtered charset + XOR -> unique key R3V3RS3M4NGO.
+- Reward/flag bytes: flag[j] = T2[j] ^ key[j%12] ^ (j*7) for j=0..31,
+  T2 = rodata 0x2040 (32 bytes).
+- Verified locally (WSL): printf 'R3V3RS3M4NGO\n' | ./bananino -> Shaastra{k3y_g3n_m4k3s_m3_d1zzy}
+
+Files: solve_bananino.py, disasm.txt, rodata.txt, output.txt
